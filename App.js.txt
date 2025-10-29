@@ -1,0 +1,300 @@
+// App.js 
+
+import  React , { useState,useEffect} from ' react';
+import './App.css; 
+
+const initialBooks =[
+{id: 1, "title": "Atomic Habits",
+    "author": "James Clear",
+    "genre": "Self Help",
+    "publisher": "Penguin",
+    "price": 350.0 },
+
+{ id:2,  "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "genre": "Programming",
+    "publisher": "Pearson",
+    "price": 600.0 },
+
+{ id:3 ,"title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Fiction",
+    "publisher": "HarperCollins",
+    "price": 300.0},
+
+{ id:4 ,"title": "Effective Java",
+    "author": "Joshua Bloch",
+    "genre": "Programming",
+    "publisher": "Addison-Wesley",
+    "price": 750.0
+  },
+  {
+     id:5, "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "genre": "Psychology",
+    "publisher": "Farrar",
+    "price": 480.0
+  },
+  {
+      id:6 ,"title": "You Can Win",
+    "author": "Shiv Khera",
+    "genre": "Self Help",
+    "publisher": "Macmillan",
+    "price": 260.0
+  },
+  {
+      id:7, "title": "Harry Potter and the Sorcerer's Stone",
+    "author": "J.K. Rowling",
+    "genre": "Fantasy",
+    "publisher": "Bloomsbury",
+    "price": 420.0
+  },
+  {
+     id:8, "title": "Deep Work",
+    "author": "Cal Newport",
+    "genre": "Productivity",
+    "publisher": "Grand Central",
+    "price": 390.0
+  },
+  {
+     id:9 ,"title": "Zero to One",
+    "author": "Peter Thiel",
+    "genre": "Business",
+    "publisher": "Crown",
+    "price": 410.0
+  },
+  {
+    id:10, "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "genre": "Programming",
+    "publisher": "Addison-Wesley",
+    "price": 720.0
+  },
+  {
+    id:11, "title": "Ikigai",
+    "author": "Francesc Miralles",
+    "genre": "Self Help",
+    "publisher": "Penguin",
+    "price": 320.0
+  },
+  {
+    id:12, "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "genre": "Classic",
+    "publisher": "J.B. Lippincott",
+    "price": 280.0
+  },
+  {
+     id:13, "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "genre": "Finance",
+    "publisher": "Harriman House",
+    "price": 360.0
+  },
+  {
+     id:14 ,"title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "genre": "Spirituality",
+    "publisher": "New World Library",
+    "price": 300.0
+  },
+  {
+     id:15 ,"title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "genre": "Self Help",
+    "publisher": "Harper",
+    "price": 340.0
+  },
+  {
+    id:16, "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "publisher": "Allen & Unwin",
+    "price": 450.0
+  },
+  {
+     id:17 ,"title": "Rich Dad Poor Dad",
+    "author": "Robert Kiyosaki",
+    "genre": "Finance",
+    "publisher": "Plata Publishing",
+    "price": 290.0
+  },
+  {
+     id:18, "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genre": "History",
+    "publisher": "Harper",
+    "price": 500.0
+  },
+  {
+    id:19,  "title": "Start With Why",
+    "author": "Simon Sinek",
+    "genre": "Business",
+    "publisher": "Portfolio",
+    "price": 380.0
+  },
+  {
+    id:20 ,"title": "Dare to Lead",
+    "author": "Brené Brown",
+    "genre": "Leadership",
+    "publisher": "Random House",
+    "price": 430.0
+  }
+];
+ 
+function App() {
+const [ books , setBooks] = useState(initialBooks);
+const [filteredBooks, setFilterBooks] = useState(initialBooks);
+
+const[ selectedGenres,setSelectedGenres] = useState ([]);
+const [ selectedAuthors , setSelectedAuthors] = seState([]);
+const [ selectedPublishers , setSelectedPublishers] = useSate([]);
+
+const [ sortBy, setSortBy] = useState('');
+
+//Extracting Unique Filter Options
+const allGenres = [...new Set(initialBooks.map(book=>book.genre))];
+const allAuthors = [...new Set( initialBooks.map(book=>book.author))];
+const allPublishers = [ ...new Set(initailBooks.(book=>book.publisher))];
+
+//Effect hook to apply filters and sorting whenever dependancies change
+
+useEffect (() =>{
+   let currentFiltered = initialBooks;
+
+//applying genre filter 
+if ( selectedGenres.length>0) {
+  currentfiltered= currentFiltered.filter(book => selectedGenres.include
+}
+
+if (selectedAuthors.length > 0) {
+currentfiltered= currentFiltered.filter(book => selectedAuthors.include
+}
+
+//Applying Publisher Filter
+if (selectedPublisher.length > 0) {
+currentfiltered= currentFiltered.filter(book => selectedPublisher.include
+}
+
+//applying sorting
+
+if (sortBy == 'priceLowToHigh') {
+  currentFiltered.sort((a,b) => a.price - b.price);
+} else if (sortBy === 'priceHighToLow') {
+currentFiltered.sort((a,b) => b.price - a.price);
+}
+
+setFilteredBooks(currentFiltered);
+},
+[selectGenres,selectedAuthors  selectedPublishers  sortBy]);
+
+// lastly handlers for filter and sort changes
+
+const handleGenreChange = (genre) => {
+setSelectedGenres(prev =>
+ prev.include (genre)? prev.filter (g=> g! ==genre) : [...prev , genre]
+  );
+};
+
+const handleAuthorChange = (author) => {
+setSelectedAuthors(prev =>
+ prev.include (author)? prev.filter (a=> a! ==author) : [...prev ,author]
+  );
+};
+
+const handlePublisherChange = (publisher) => {
+setSelectedPublishers(prev =>
+ prev.include (publisher)? prev.filter (p=> p! ==publisher) : [...prev ,publisher]
+  );
+};
+
+
+const handleSortChange = (e) => {
+setSortBy(e.target.value);
+};
+
+const handleReset = () => {
+ setSelectedGenres ([]);
+setSelectedAuthors ([]);
+setSelectedPublishers ([]);
+setSortBy('');
+};
+return( 
+<div classname ="App'>
+<h1> BookBazaar</h1>
+
+<div classname ="controls">
+<div className ="filter -Group">
+<h3> Genre</h3>
+{allGenres.map(genre =>(
+<label key ={genre} >
+< input 
+type = "checkbox"
+checked = {selectedgenres.include(genre)}
+onChange ={() => handleGenreChange (genre)}
+/>
+{genre}
+</label>
+))}
+</div>
+
+<div className ="filter -Group">
+<h3> Author</h3>
+{allAuthor.map(author  =>(
+<label key ={author} >
+< input 
+type = "checkbox"
+checked = {selectedauthors.include(genre)}
+onChange ={() => handleauthorChange (author)}
+/>
+{author}
+</label>
+))}
+</div>
+
+<div className ="filter -Group">
+<h3>Publisher</h3>
+{allPublishers.map(publisher  =>(
+<label key ={publisher} >
+< input 
+type = "checkbox"
+checked = {selectedPublishers.include(genre)}
+onChange ={() => handlePublisheChange (author)}
+/>
+{author}
+</label>
+))}
+</div>
+<div
+<button onclick ={ handleReset} > Reset FILters & Sort </button>
+</div>
+<div className ="book-count"> 
+Showing {filteredBooks.length} of {initialBooks.Length} books
+</div>
+
+<div className =" book-list"> 
+{filteredBooks.map(book => (
+< div key = {book.id } className ="book-item'>
+<h2>{ book.title}</h2>
+<p> <strong> Author :</strong> {book.author}</p>
+<p> <strong> Genre:</strong> {book.genre}</p>
+<p> <strong> Publisher :</strong> {book.publisher}</p>
+<p> <strong> price :</strong> ${book.price}</p>
+</div>
+))}
+</div>
+</div>
+);
+}
+
+
+
+
+
+
+
+
+
+
+
+
